@@ -11,6 +11,9 @@ I work on robust nonlinear flight control, disturbance rejection, and observer d
 
 ### 🚁 Featured UAV Repositories
 - [**uav-quadrotor-control**](https://github.com/sailajasyam/uav-quadrotor-control) — Modular 6-DOF quadrotor simulation framework with PID, SMC, FTCSMC, ADRC, LESO, NLESO, and FTESO in MATLAB.
+- [**mobadc-tanh-nleso-quadrotor**](https://github.com/sailajasyam/mobadc-tanh-nleso-quadrotor) — MOBADC with smooth `tanh` Nonlinear ESO & FTESO, LMI stability analysis, and PSO gain optimization.
+- [**mobadc-anneso-ftcsmc-quadrotor**](https://github.com/sailajasyam/mobadc-anneso-ftcsmc-quadrotor) — Adaptive Neural Network ESO (ANNESO) + Fixed-Time Terminal SMC (FTCSMC) with ablation & benchmark studies.
+- [**mobadc-neuralfly-quadrotor**](https://github.com/sailajasyam/mobadc-neuralfly-quadrotor) — Neural-Fly vs Linear MOBADC quadrotor control under wind gusts and payload uncertainty.
 
 ### 🛠️ Tools & Stack
 `MATLAB` • `Simulink` • `LaTeX` • `Python` • `Git`
