@@ -29,6 +29,7 @@
 | [**uav-obstacle-avoidance-optical-flow**](https://github.com/sailajasyam/uav-obstacle-avoidance-optical-flow) | 2D & 3D optical flow + time-to-collision (TTC) reactive navigation | `MATLAB` |
 | [**uav-swarm-formation**](https://github.com/sailajasyam/uav-swarm-formation) | Multi-UAV consensus formation, APF collision avoidance & leader-loss fault tolerance | `MATLAB` |
 | [**uav-python-sim**](https://github.com/sailajasyam/uav-python-sim) | 6-DOF nonlinear quadrotor simulator with PD, SMC, FTCSMC, NLESO & unit tests | `Python` / `NumPy` |
+| [**uav-rl-hover-control**](https://github.com/sailajasyam/uav-rl-hover-control) | Reinforcement Learning (Policy Gradient) UAV hover & altitude control | `Python` / `RL` |
 
 ---
 
