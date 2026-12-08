@@ -173,6 +173,18 @@ PX4-style arming, offboard setpoint streaming, and multi-waypoint mission state 
 
 ---
 
+### 13. Unified UAV Disturbance & State Observers Suite
+> `MATLAB` `Python` `Luenberger` `High-Gain` `NDO` `Super-Twisting` `Tanh-NLESO` `FTESO`
+
+Unified benchmark suite implementing **6 classic and advanced state/disturbance observers** in both MATLAB and Python.
+
+- **6 Observer Architectures** — Luenberger, High-Gain Observer (HGO), Nonlinear Disturbance Observer (NDO), Super-Twisting Observer (STO), `TanhNLESO`, and Fixed-Time ESO (FTESO)
+- **Verified** — `unittest` suite confirming state and disturbance convergence across all 6 observer types (`2/2` passing)
+
+[![Repo](https://img.shields.io/badge/GitHub-uav--disturbance--observers-181717?style=flat-square&logo=github)](https://github.com/sailajasyam/uav-disturbance-observers)
+
+---
+
 ## Technical Skills
 
 **Flight Control & Estimation**
