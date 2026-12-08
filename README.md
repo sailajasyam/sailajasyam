@@ -20,20 +20,6 @@ My work spans the full UAV autonomy stack — from **6-DOF Newton–Euler plant 
 
 ---
 
-## Technical Overview (Repositories 1–7)
-
-| # | Repository | Method / Law | Inputs (`in`) | Outputs (`out`) | Stack |
-| :-: | :--- | :--- | :--- | :--- | :--- |
-| **1** | [**uav-quadrotor-control**](https://github.com/sailajasyam/uav-quadrotor-control) | PD, `tanh`-SMC, FTCSMC, ADRC + LESO / `tanh`-NLESO / FTESO | $x \in \mathbb{R}^{12}$, `ref`, $\hat{d} \in \mathbb{R}^6$ | $u \in \mathbb{R}^4$, $\hat{z}_3$, Simulink `.slx` | `MATLAB` / `Simulink` |
-| **2** | [**uav-mpc-lqr-control**](https://github.com/sailajasyam/uav-mpc-lqr-control) | Infinite-horizon LQR & Condensed Constrained MPC ($N_p = 15$) | $x \in \mathbb{R}^{12}$, $(A_d, B_d)$, $[u_{\min}, u_{\max}]$ | $u^* \in \mathbb{R}^4$, $\lVert u \rVert_2$, gust error | `MATLAB` |
-| **3** | [**uav-trajectory-planner**](https://github.com/sailajasyam/uav-trajectory-planner) | 3D RRT\* + 7th-Order Min-Snap + Dynamic Replanning | $p_{\text{start}}, p_{\text{goal}}$, moving obstacles | $C^3$-smooth $(p, v, a)$, 3D path | `MATLAB` |
-| **4** | [**uav-obstacle-avoidance-optical-flow**](https://github.com/sailajasyam/uav-obstacle-avoidance-optical-flow) | Bilateral & 3D Optical Flow Balance + $\text{TTC}$ | $p, v \in \mathbb{R}^3$, obstacles, $\text{FOV}$ | $\Phi_{\text{lat}}, \Phi_{\text{vert}}, \text{TTC}, v_{\text{cmd}}$ | `MATLAB` |
-| **5** | [**uav-swarm-formation**](https://github.com/sailajasyam/uav-swarm-formation) | Consensus Formation + APF + Leader Re-election | $p_i, v_i$, adj $A$, health mask | $a_{\text{cmd}, i} \in \mathbb{R}^3$, `leader_id` | `MATLAB` |
-| **6** | [**uav-python-sim**](https://github.com/sailajasyam/uav-python-sim) | 6-DOF RK4 + PD, SMC, FTCSMC + `LinearESO` & `TanhNLESO` | $x \in \mathbb{R}^{12}$, `ref`, $\hat{d}$, $\Delta t$ | $u \in \mathbb{R}^4$, 3D plots, `unittest` | `Python` / `NumPy` |
-| **7** | [**uav-rl-hover-control**](https://github.com/sailajasyam/uav-rl-hover-control) | REINFORCE Policy Gradient ($\pi(a\mid s)=\mathcal{N}(w^T s, \sigma^2)$) | $s = [z_{\text{err}}, v_z]^T \in \mathbb{R}^2$ | Thrust action $a \in [-1, 1]$, return $R$ | `Python` / `RL` |
-
----
-
 ## Featured Projects
 
 ### 1. 6-DOF Quadrotor Control & Disturbance Observer Framework
