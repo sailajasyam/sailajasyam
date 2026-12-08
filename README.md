@@ -113,6 +113,66 @@ Lightweight continuous-action Reinforcement Learning environment and Policy Grad
 
 ---
 
+### 8. EKF Multi-Sensor Fusion (IMU + GPS + Barometer)
+> `Python` `NumPy` `Extended Kalman Filter` `Sensor Fusion` `State Estimation`
+
+6-state Extended Kalman Filter fusing high-rate IMU acceleration with noisy GPS and barometer altitude for 3D UAV state estimation.
+
+- **Predict–Update Pipeline** — Linearized constant-acceleration prediction paired with 10 Hz GPS and 25 Hz barometer updates
+- **Verified** — `unittest` suite confirming EKF position RMSE stays well below raw GPS measurement noise
+
+[![Repo](https://img.shields.io/badge/GitHub-uav--ekf--sensor--fusion-181717?style=flat-square&logo=github)](https://github.com/sailajasyam/uav-ekf-sensor-fusion)
+
+---
+
+### 9. Singularity-Free Geometric Tracking Control on SE(3)
+> `Python` `NumPy` `SE(3)` `SO(3)` `Geometric Control` `SVD Orthonormalization`
+
+Matrix $SO(3)$ attitude and $\mathbb{R}^3$ position tracking controller avoiding Euler-angle gimbal lock during aggressive 3D maneuvers.
+
+- **Lie Algebra Attitude Error** — Uses $e_R = \frac{1}{2}(R_d^T R - R^T R_d)^\vee$ directly on $SO(3)$
+- **Verified** — `unittest` suite validating recovery from $45^\circ$ initial tilt
+
+[![Repo](https://img.shields.io/badge/GitHub-uav--geometric--se3--control-181717?style=flat-square&logo=github)](https://github.com/sailajasyam/uav-geometric-se3-control)
+
+---
+
+### 10. Fault-Tolerant Control & Rotor Allocation (FDIR)
+> `MATLAB` `FDIR` `Control Allocation` `Weighted Pseudo-Inverse` `Hexarotor`
+
+Actuator fault detection and reconfigurable control allocation maintaining virtual thrust/moment tracking under partial rotor loss.
+
+- **Health-Weighted Mixer** — Computes $f = W B_w^+ u_{\text{virt}}$ with online adaptive rotor efficiency estimation $\hat{\eta}_i$
+- **Rotor Fault Demo** — Compensates $60\%$ thrust loss on Rotor 3 at $t = 4\text{s}$
+
+[![Repo](https://img.shields.io/badge/GitHub-uav--fault--tolerant--control-181717?style=flat-square&logo=github)](https://github.com/sailajasyam/uav-fault-tolerant-control)
+
+---
+
+### 11. Energy-Optimal Precision Landing & Ground Effect
+> `MATLAB` `Optimal Trajectory` `Cheeseman-Bennett` `Ground Effect` `Precision Landing`
+
+Minimum-energy descent trajectory generation paired with aerodynamic in-ground-effect (IGE) thrust compensation near touchdown.
+
+- **Optimal Descent Profile** — Solves 3rd-order boundary-value trajectory for smooth zero-velocity touchdown
+- **Ground-Effect Compensation** — Models $T_{\text{IGE}}/T_{\text{OGE}} = [1 - (R/4z)^2]^{-1}$ to prevent bounce near ground
+
+[![Repo](https://img.shields.io/badge/GitHub-uav--energy--optimal--landing-181717?style=flat-square&logo=github)](https://github.com/sailajasyam/uav-energy-optimal-landing)
+
+---
+
+### 12. PX4 / MAVLink Offboard Mission Bridge
+> `Python` `PX4` `MAVLink` `Offboard Control` `State Machine` `SITL`
+
+PX4-style arming, offboard setpoint streaming, and multi-waypoint mission state machine with a deterministic mock SITL runner.
+
+- **Mission State Machine** — Enforces `DISARMED -> ARMED -> OFFBOARD -> LANDED` transitions with waypoint radius switching
+- **Verified** — Automated `unittest` suite validating full multi-waypoint mission completion
+
+[![Repo](https://img.shields.io/badge/GitHub-uav--px4--mavlink--bridge-181717?style=flat-square&logo=github)](https://github.com/sailajasyam/uav-px4-mavlink-bridge)
+
+---
+
 ## Technical Skills
 
 **Flight Control & Estimation**
