@@ -173,13 +173,13 @@ PX4-style arming, offboard setpoint streaming, and multi-waypoint mission state 
 
 ---
 
-### 13. Unified UAV Disturbance & State Observers Suite (40 Observers)
-> `MATLAB` `Python` `Luenberger` `HGO` `Kalman` `EKF` `UKF` `CKF` `EIF` `PF` `NDO` `STO` `ISMO` `TSMO` `HOSMO` `LESO` `NLESO` `FTESO` `PTESO` `GPIO` `UDE` `H-inf` `RBF-ANO`
+### 13. Unified UAV Disturbance & State Observers Suite (80 Observers)
+> `MATLAB` `Python` `Luenberger` `Kalman` `EKF` `UKF` `CKF` `EnKF` `PF` `SMO` `HOSMO` `LESO` `NLESO` `FTESO` `PTESO` `GPIO` `UDE` `H-inf` `RBF-NN` `Wavelet-NN` `ELM`
 
-Unified benchmark suite implementing **40 state and disturbance observers** across linear, stochastic, Kalman/Bayesian, sliding-mode, finite/fixed/prescribed-time, fuzzy, and neural-adaptive architectures.
+Unified benchmark suite implementing **80 state and disturbance observers** across linear, stochastic, Kalman/Bayesian, sliding-mode, ESO/FTESO/PTESO, neural/orthogonal-basis, frequency-domain, passivity, and contraction-theory architectures.
 
-- **40 Observer Architectures** — Covers Luenberger, HGO, Kalman/Deadbeat, 5 Sliding-Mode observers, 16 ESO/NLESO variants, UDE, $H_\infty$, Harmonic, RLS, Savitzky–Golay, Complementary, EKF/UKF/CKF/EIF/Particle Filter, and RBF-NN
-- **Verified** — `unittest` suite confirming state and disturbance convergence across all 40 observers (`2/2` passing)
+- **80 Observer Architectures** — 40 core (`uav_observers/observers.py`) + 40 extended (`uav_observers/advanced_observers.py`) + MATLAB equivalents
+- **Verified** — `unittest` suite confirming state and disturbance convergence across all 80 observers (`2/2` passing)
 
 [![Repo](https://img.shields.io/badge/GitHub-uav--disturbance--observers-181717?style=flat-square&logo=github)](https://github.com/sailajasyam/uav-disturbance-observers)
 
