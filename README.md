@@ -220,6 +220,51 @@ Aerodynamic hover/cruise power model, Coulomb-counting State-of-Charge (SoC) est
 
 ---
 
+### 17. Quadrotor Cable-Suspended Slung Load Control
+> `MATLAB` `Slung Load` `Anti-Swing` `Coupled Dynamics`
+
+Coupled quadrotor-plus-pendulum modeling with active payload swing-angle damping during horizontal maneuvers.
+
+[![Repo](https://img.shields.io/badge/GitHub-uav--slung--load--control-181717?style=flat-square&logo=github)](https://github.com/sailajasyam/uav-slung-load-control)
+
+---
+
+### 18. Tilt-Rotor VTOL Transition Control
+> `MATLAB` `VTOL` `Tilt-Rotor` `Transition Corridor` `Aerodynamics`
+
+Smooth cosine tilt-angle scheduler ($\alpha \in [0, \pi/2]$) and altitude-hold control across the hover-to-cruise transition corridor.
+
+[![Repo](https://img.shields.io/badge/GitHub-uav--vtol--transition--control-181717?style=flat-square&logo=github)](https://github.com/sailajasyam/uav-vtol-transition-control)
+
+---
+
+### 19. PSO Auto-Tuner for UAV PID Gains
+> `MATLAB` `PSO` `ITAE` `Auto-Tuning` `Optimization`
+
+25-particle Particle Swarm Optimization (PSO) automatically tuning quadrotor $(K_p, K_i, K_d)$ gains to minimize ITAE.
+
+[![Repo](https://img.shields.io/badge/GitHub-uav--pid--pso--autotuner-181717?style=flat-square&logo=github)](https://github.com/sailajasyam/uav-pid-pso-autotuner)
+
+---
+
+### 20. UAV Sensor Bias Fault Detection & Isolation (FDI)
+> `MATLAB` `Sensor FDI` `EWMA Residual` `Barometer` `IMU`
+
+Observer-based analytical redundancy residual detector isolating barometer and IMU bias faults in real time.
+
+[![Repo](https://img.shields.io/badge/GitHub-uav--sensor--fault--diagnosis-181717?style=flat-square&logo=github)](https://github.com/sailajasyam/uav-sensor-fault-diagnosis)
+
+---
+
+### 21. Control Barrier Function (CBF) Geofence Safety Filter
+> `MATLAB` `CBF` `Safety Filter` `Geofence` `Forward Invariance`
+
+Closed-form Control Barrier Function (CBF) projection keeping UAV trajectories strictly inside a 3D geofence and above minimum altitude.
+
+[![Repo](https://img.shields.io/badge/GitHub-uav--geo--fence--safety--filter-181717?style=flat-square&logo=github)](https://github.com/sailajasyam/uav-geo-fence-safety-filter)
+
+---
+
 ## Technical Skills
 
 **Flight Control & Estimation**
