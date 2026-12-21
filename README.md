@@ -5,7 +5,7 @@
 **UAV Control Researcher · Nonlinear & Optimal Flight Systems · MATLAB, Simulink & Python**
 
 [![GitHub](https://img.shields.io/badge/GitHub-@sailajasyam-181717?style=flat-square&logo=github)](https://github.com/sailajasyam)
-[![Repositories](https://img.shields.io/badge/UAV%20Repositories-23-0969da?style=flat-square&logo=github)](https://github.com/sailajasyam?tab=repositories)
+[![Repositories](https://img.shields.io/badge/UAV%20Repositories-24-0969da?style=flat-square&logo=github)](https://github.com/sailajasyam?tab=repositories)
 [![Roadmap](https://img.shields.io/badge/Project-UAV%20Research%20Roadmap-2ea44f?style=flat-square&logo=github)](https://github.com/users/sailajasyam/projects/1)
 [![Email](https://img.shields.io/badge/Email-Contact-EA4335?style=flat-square&logo=gmail&logoColor=white)](mailto:sailajakolluru@gmail.com)
 
@@ -17,7 +17,7 @@
 
 I design, simulate, and benchmark **robust nonlinear flight control, disturbance rejection, optimal control, state estimation, and autonomous navigation systems** for Unmanned Aerial Vehicles (UAVs) in **MATLAB, Simulink, and Python**.
 
-My open-source portfolio spans **23 modular UAV repositories** covering **6-DOF quadrotor & VTOL dynamics**, **80 state/disturbance observers**, **Physics-Informed Neural Networks (PINNs)**, **Agentic AI mission compilation**, **MPC/LQR & PSO auto-tuning**, **3D RRT\* & minimum-snap planning**, **fault-tolerant swarms**, and **CBF geofencing**.
+My open-source portfolio spans **24 modular UAV repositories** covering **6-DOF quadrotor & VTOL dynamics**, **80 state/disturbance observers**, **Physics-Informed Neural Networks (PINNs)**, **Agentic AI mission compilation**, **MPC/LQR & PSO auto-tuning**, **3D RRT\* & minimum-snap planning**, **fault-tolerant swarms**, **CBF geofencing**, and **flight benchmark datasets**.
 
 ---
 
@@ -91,7 +91,7 @@ Pure-Python 6-DOF quadrotor dynamics, nonlinear controllers, and extended state 
 
 ---
 
-## All 23 UAV Repositories by Domain
+## All 24 UAV Repositories by Domain
 
 <details open>
 <summary><strong>Control, Optimization &amp; Airframe Dynamics (7 Repos)</strong></summary>
@@ -129,8 +129,9 @@ Pure-Python 6-DOF quadrotor dynamics, nonlinear controllers, and extended state 
 </details>
 
 <details open>
-<summary><strong>Python Simulation, PINNs, Agentic AI &amp; Autonomy Stack (6 Repos)</strong></summary>
+<summary><strong>Python Simulation, PINNs, Agentic AI &amp; Datasets (7 Repos)</strong></summary>
 
+- [**uav-flight-benchmark-dataset**](https://github.com/sailajasyam/uav-flight-benchmark-dataset) — Synthetic 100 Hz 6-DOF UAV hover, wind-gust & rotor-fault CSV datasets (`CSV` / `Python`)
 - [**uav-pinn-aerodynamics-control**](https://github.com/sailajasyam/uav-pinn-aerodynamics-control) — Physics-Informed Neural Network (PINN) residual aerodynamics learning & control (`Python`)
 - [**uav-llm-mission-copilot**](https://github.com/sailajasyam/uav-llm-mission-copilot) — Agentic AI natural-language-to-UAV mission compiler with NFZ/geofence safety verifier (`Python`)
 - [**uav-python-sim**](https://github.com/sailajasyam/uav-python-sim) — 6-DOF RK4 quadrotor simulator with PD, SMC, FTCSMC & Tanh-NLESO (`Python`)
