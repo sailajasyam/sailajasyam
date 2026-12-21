@@ -185,6 +185,41 @@ Unified benchmark suite implementing **80 state and disturbance observers** acro
 
 ---
 
+### 14. UAV Spatial Wind Field Estimation & Mapping
+> `Python` `NumPy` `Wind Triangle` `RBF Kernel` `Gust Mapping`
+
+Online 3D wind vector estimation from the airspeed/ground-speed wind triangle paired with Gaussian-kernel spatial wind field interpolation.
+
+- **Wind Triangle & RBF Map** — Estimates $w = v_g - v_a$ online and predicts spatial wind shear at arbitrary query coordinates
+- **Verified** — `unittest` suite validating wind estimation and spatial interpolation accuracy (`1/1` passing)
+
+[![Repo](https://img.shields.io/badge/GitHub-uav--wind--field--estimation-181717?style=flat-square&logo=github)](https://github.com/sailajasyam/uav-wind-field-estimation)
+
+---
+
+### 15. UAV Battery SoC & Energy-Aware Mission Planner
+> `Python` `NumPy` `Battery SoC` `Power Model` `RTL Safety`
+
+Aerodynamic hover/cruise power model, Coulomb-counting State-of-Charge (SoC) estimator, and automatic Return-to-Launch (RTL) feasibility planner.
+
+- **Energy-Aware RTL** — Computes remaining energy-to-home plus reserve threshold to trigger safe RTL automatically
+- **Verified** — `unittest` suite confirming SoC depletion and RTL safety trigger (`1/1` passing)
+
+[![Repo](https://img.shields.io/badge/GitHub-uav--battery--endurance--planner-181717?style=flat-square&logo=github)](https://github.com/sailajasyam/uav-battery-endurance-planner)
+
+---
+
+### 16. 2-Axis Camera Gimbal Stabilization & Target Tracking
+> `MATLAB` `Gimbal Control` `LOS Tracking` `Disturbance Rejection`
+
+2-axis (pitch/yaw) UAV camera gimbal stabilization and moving ground-target Line-of-Sight (LOS) tracking under airframe attitude oscillations.
+
+- **Airframe Rate Cancellation** — Combines proportional LOS tracking with feedforward airframe angular rate rejection
+
+[![Repo](https://img.shields.io/badge/GitHub-uav--gimbal--target--tracking-181717?style=flat-square&logo=github)](https://github.com/sailajasyam/uav-gimbal-target-tracking)
+
+---
+
 ## Technical Skills
 
 **Flight Control & Estimation**
