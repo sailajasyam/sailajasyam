@@ -5,6 +5,7 @@
 **UAV Control Researcher · Nonlinear & Optimal Flight Systems · MATLAB, Simulink & Python**
 
 [![GitHub](https://img.shields.io/badge/GitHub-@sailajasyam-181717?style=flat-square&logo=github)](https://github.com/sailajasyam)
+[![Repositories](https://img.shields.io/badge/UAV%20Repositories-21-0969da?style=flat-square&logo=github)](https://github.com/sailajasyam?tab=repositories)
 [![Roadmap](https://img.shields.io/badge/Project-UAV%20Research%20Roadmap-2ea44f?style=flat-square&logo=github)](https://github.com/users/sailajasyam/projects/1)
 [![Email](https://img.shields.io/badge/Email-Contact-EA4335?style=flat-square&logo=gmail&logoColor=white)](mailto:sailajakolluru@gmail.com)
 
@@ -14,63 +15,57 @@
 
 ## About
 
-I design and simulate **robust nonlinear flight control, active disturbance rejection, optimal control, and autonomous navigation systems** for quadrotor Unmanned Aerial Vehicles (UAVs) in **MATLAB, Simulink, and Python**.
+I design, simulate, and benchmark **robust nonlinear flight control, disturbance rejection, optimal control, state estimation, and autonomous navigation systems** for Unmanned Aerial Vehicles (UAVs) in **MATLAB, Simulink, and Python**.
 
-My work spans the full UAV autonomy stack — from **6-DOF Newton–Euler plant modeling** and **fixed-time disturbance observers (NLESO / FTESO)** to **constrained MPC/LQR**, **3D minimum-snap trajectory planning**, **optical-flow obstacle avoidance**, **fault-tolerant multi-UAV swarms**, and **reinforcement learning**.
+My open-source portfolio spans **21 modular UAV repositories** covering **6-DOF quadrotor & VTOL dynamics**, **80 state/disturbance observers**, **MPC/LQR & PSO auto-tuning**, **3D RRT\* & minimum-snap planning**, **optical-flow avoidance**, **fault-tolerant swarms**, **CBF geofencing**, and **reinforcement learning**.
 
 ---
 
 ## Featured Projects
 
-### 1. 6-DOF Quadrotor Control & Disturbance Observer Framework
+### 1. Unified UAV Disturbance & State Observers Suite (80 Observers)
+> `MATLAB` `Python` `Luenberger` `Kalman` `EKF` `UKF` `SMO` `HOSMO` `LESO` `NLESO` `FTESO` `PTESO` `UDE` `RBF-NN`
+
+Unified benchmark suite implementing **80 state and disturbance observers** across linear, stochastic, Kalman/Bayesian, sliding-mode, finite/fixed/prescribed-time, neural, frequency-domain, passivity, and contraction-theory architectures.
+
+- **80 Observer Architectures** — Complete Python library (`uav_observers/`) + unified MATLAB bank (`uav_observer_bank.m`) + deep-dive theory guide
+- **Verified** — `unittest` suite confirming convergence across all 80 observers
+
+[![Repo](https://img.shields.io/badge/GitHub-uav--disturbance--observers-181717?style=flat-square&logo=github)](https://github.com/sailajasyam/uav-disturbance-observers)
+
+---
+
+### 2. 6-DOF Quadrotor Control & Disturbance Observer Framework
 > `MATLAB` `Simulink` `FTCSMC` `Tanh-NLESO` `FTESO` `ADRC` `RK4`
 
 Modular 6-DOF nonlinear quadrotor flight control and disturbance estimation suite with programmatic Simulink model generation.
 
-- **Full 6-DOF Plant** — Newton–Euler dynamics with $Z\text{–}Y\text{–}X$ rotation and actuator thrust/torque saturation ($T_{\max}, \tau_{\max}$)
-- **3 Observer Designs** — Bandwidth Linear ESO, smooth $\phi(e) = e + 0.5\tanh(\gamma e)$ NLESO, and bi-power Fixed-Time ESO
-- **4 Flight Controllers** — Cascaded PD, `tanh`-SMC, Fixed-Time Terminal SMC (FTCSMC), and ADRC with $-\hat{d}/m$ feedforward
+- **Full 6-DOF Plant & 4 Controllers** — Cascaded PD, `tanh`-SMC, Fixed-Time Terminal SMC (FTCSMC), and ADRC with $-\hat{d}/m$ feedforward
 - **Simulink Builder** — Programmatically generates `quadrotor_control_sim.slx` via `build_simulink_model.m`
 
 [![Repo](https://img.shields.io/badge/GitHub-uav--quadrotor--control-181717?style=flat-square&logo=github)](https://github.com/sailajasyam/uav-quadrotor-control)
 
 ---
 
-### 2. Constrained MPC & LQR Optimal Flight Control
+### 3. Constrained MPC & LQR Optimal Flight Control
 > `MATLAB` `LQR` `MPC` `Riccati` `QP` `Wind Gust Benchmark`
 
-Optimal and predictive state-feedback flight control for a 12-state linearized quadrotor under actuator box constraints and external wind gusts.
+Optimal and predictive state-feedback control for a 12-state linearized quadrotor under actuator box constraints and external wind gusts.
 
-- **LQR Controller** — Infinite-horizon optimal gain $K$ via CARE or discrete algebraic Riccati iteration fallback
-- **Condensed Constrained MPC** — Solves $\min_U \frac{1}{2}U^T H U + f^T U$ subject to $U_{\min} \le U \le U_{\max}$ over horizon $N_p = 15$
-- **Gust Rejection Benchmark** — Evaluates position error norm and control effort $\lVert u \rVert_2$ under wind gusts ($3.5\text{s} \le t \le 6.5\text{s}$)
+- **LQR & Condensed MPC** — CARE/Riccati state-feedback and $N_p = 15$ constrained QP solver with wind-gust rejection benchmarks
 
 [![Repo](https://img.shields.io/badge/GitHub-uav--mpc--lqr--control-181717?style=flat-square&logo=github)](https://github.com/sailajasyam/uav-mpc-lqr-control)
 
 ---
 
-### 3. 3D RRT\* & Minimum-Snap Trajectory Planner
+### 4. 3D RRT\* & Minimum-Snap Trajectory Planner
 > `MATLAB` `3D RRT*` `Minimum-Snap` `7th-Order Polynomial` `Dynamic Replanning`
 
 Sampling-based 3D obstacle-free path planning paired with $C^3$-smooth minimum-snap trajectory generation and moving-obstacle replanning.
 
-- **3D RRT\*** — Collision-checked sampling with $+0.35\text{m}$ safety margin inflation and neighborhood rewiring
-- **Minimum-Snap Polynomials** — Solves 7th-order boundary-value systems per segment for continuous position, velocity, acceleration, and jerk
-- **Receding-Horizon Replanning** — Predicts moving-obstacle sweep $p_o + 0.5 T_h v_o$ and triggers local RRT\* replanning
+- **Static & Dynamic Environments** — Neighborhood rewiring, $+0.35\text{m}$ safety inflation, and receding-horizon moving-obstacle avoidance
 
 [![Repo](https://img.shields.io/badge/GitHub-uav--trajectory--planner-181717?style=flat-square&logo=github)](https://github.com/sailajasyam/uav-trajectory-planner)
-
----
-
-### 4. Bio-Inspired 2D & 3D Optical Flow Obstacle Avoidance
-> `MATLAB` `Optical Flow` `Time-to-Collision` `Reactive Navigation`
-
-Reactive UAV navigation using synthetic bilateral and 3D vertical/lateral optical flow balancing and time-to-collision ($\text{TTC}$) speed modulation.
-
-- **5-Ray 3D Flow Sensing** — Computes left, right, up, down, and forward range & optical flow $\Phi \propto v\sin(\theta)/d$
-- **$\text{TTC}$ Speed Scaling** — Automatically decelerates and steers toward lower-flow corridors when $\text{TTC} < 1.8\text{s}$
-
-[![Repo](https://img.shields.io/badge/GitHub-uav--obstacle--avoidance--optical--flow-181717?style=flat-square&logo=github)](https://github.com/sailajasyam/uav-obstacle-avoidance-optical-flow)
 
 ---
 
@@ -79,9 +74,7 @@ Reactive UAV navigation using synthetic bilateral and 3D vertical/lateral optica
 
 Decentralized $N$-UAV formation control with Artificial Potential Field (APF) collision avoidance and dynamic leader-loss recovery.
 
-- **Graph Consensus** — Neighbor relative-position/velocity consensus with virtual-leader V-formation tracking
-- **APF Collision Avoidance** — Repulsive acceleration activated inside safety radius $d_{\text{safe}} = 1.2\text{m}$
-- **Leader-Loss Fault Tolerance** — Detects agent dropout at $t = 6\text{s}$, isolates failed links, re-elects a healthy leader, and shifts formation offsets
+- **Leader-Loss Reconfiguration** — Detects agent dropout, isolates failed links, elects a healthy leader, and shifts formation offsets
 
 [![Repo](https://img.shields.io/badge/GitHub-uav--swarm--formation-181717?style=flat-square&logo=github)](https://github.com/sailajasyam/uav-swarm-formation)
 
@@ -92,199 +85,78 @@ Decentralized $N$-UAV formation control with Artificial Potential Field (APF) co
 
 Pure-Python 6-DOF quadrotor dynamics, nonlinear controllers, and extended state observers with automated unit tests.
 
-- **RK4 Nonlinear Plant** — Clean modular `QuadrotorParams`, `quadrotor_dynamics`, and `rk4_step` in `uav_sim/dynamics.py`
-- **Controllers & Observers** — `pd_controller`, `smc_controller`, `ftcsmc_controller`, `LinearESO`, and `TanhNLESO`
 - **Verified** — `unittest` suite validating closed-loop hover convergence and NLESO disturbance estimation (`2/2` passing)
 
 [![Repo](https://img.shields.io/badge/GitHub-uav--python--sim-181717?style=flat-square&logo=github)](https://github.com/sailajasyam/uav-python-sim)
 
 ---
 
-### 7. Reinforcement Learning UAV Hover Control
-> `Python` `NumPy` `REINFORCE` `Policy Gradient` `Altitude Control`
+## All 21 UAV Repositories by Domain
 
-Lightweight continuous-action Reinforcement Learning environment and Policy Gradient agent for quadrotor altitude stabilization.
+<details open>
+<summary><strong>Control, Optimization &amp; Airframe Dynamics (7 Repos)</strong></summary>
 
-- **Continuous Hover Environment** — `UAVHoverEnv` with quadratic altitude, velocity, and thrust-effort penalty rewards
-- **REINFORCE Agent** — Gaussian policy $\pi(a\mid s)=\mathcal{N}(w^T s, \sigma^2)$ with normalized discounted return updates
-- **Verified** — Automated `unittest` suite confirming environment stability and statistically significant return improvement (`2/2` passing)
+- [**uav-quadrotor-control**](https://github.com/sailajasyam/uav-quadrotor-control) — 6-DOF plant, PD, SMC, FTCSMC, ADRC, LESO/NLESO/FTESO & Simulink builder (`MATLAB`)
+- [**uav-mpc-lqr-control**](https://github.com/sailajasyam/uav-mpc-lqr-control) — Infinite-horizon LQR & constrained MPC under wind gusts (`MATLAB`)
+- [**uav-geometric-se3-control**](https://github.com/sailajasyam/uav-geometric-se3-control) — Singularity-free geometric tracking control on $SE(3)$ (`Python`)
+- [**uav-slung-load-control**](https://github.com/sailajasyam/uav-slung-load-control) — Cable-suspended slung-load dynamics & anti-swing control (`MATLAB`)
+- [**uav-vtol-transition-control**](https://github.com/sailajasyam/uav-vtol-transition-control) — Tilt-rotor VTOL hover-to-cruise transition corridor control (`MATLAB`)
+- [**uav-pid-pso-autotuner**](https://github.com/sailajasyam/uav-pid-pso-autotuner) — Particle Swarm Optimization (PSO) ITAE PID auto-tuner (`MATLAB`)
+- [**uav-energy-optimal-landing**](https://github.com/sailajasyam/uav-energy-optimal-landing) — Minimum-energy precision landing with ground-effect compensation (`MATLAB`)
 
-[![Repo](https://img.shields.io/badge/GitHub-uav--rl--hover--control-181717?style=flat-square&logo=github)](https://github.com/sailajasyam/uav-rl-hover-control)
+</details>
 
----
+<details open>
+<summary><strong>Observers, Sensor Fusion &amp; Fault Tolerance (5 Repos)</strong></summary>
 
-### 8. EKF Multi-Sensor Fusion (IMU + GPS + Barometer)
-> `Python` `NumPy` `Extended Kalman Filter` `Sensor Fusion` `State Estimation`
+- [**uav-disturbance-observers**](https://github.com/sailajasyam/uav-disturbance-observers) — 80 state & disturbance observers + theory/tuning guide (`MATLAB` / `Python`)
+- [**uav-ekf-sensor-fusion**](https://github.com/sailajasyam/uav-ekf-sensor-fusion) — 6-state Extended Kalman Filter fusing IMU, GPS & Barometer (`Python`)
+- [**uav-wind-field-estimation**](https://github.com/sailajasyam/uav-wind-field-estimation) — Wind-triangle estimator & Gaussian-kernel spatial wind map (`Python`)
+- [**uav-fault-tolerant-control**](https://github.com/sailajasyam/uav-fault-tolerant-control) — Actuator FDIR & weighted pseudo-inverse rotor allocation (`MATLAB`)
+- [**uav-sensor-fault-diagnosis**](https://github.com/sailajasyam/uav-sensor-fault-diagnosis) — Barometer & IMU bias fault detection via EWMA residuals (`MATLAB`)
 
-6-state Extended Kalman Filter fusing high-rate IMU acceleration with noisy GPS and barometer altitude for 3D UAV state estimation.
+</details>
 
-- **Predict–Update Pipeline** — Linearized constant-acceleration prediction paired with 10 Hz GPS and 25 Hz barometer updates
-- **Verified** — `unittest` suite confirming EKF position RMSE stays well below raw GPS measurement noise
+<details open>
+<summary><strong>Planning, Avoidance, Swarms &amp; Safety (5 Repos)</strong></summary>
 
-[![Repo](https://img.shields.io/badge/GitHub-uav--ekf--sensor--fusion-181717?style=flat-square&logo=github)](https://github.com/sailajasyam/uav-ekf-sensor-fusion)
+- [**uav-trajectory-planner**](https://github.com/sailajasyam/uav-trajectory-planner) — 3D RRT\*, 7th-order minimum-snap & dynamic obstacle replanning (`MATLAB`)
+- [**uav-obstacle-avoidance-optical-flow**](https://github.com/sailajasyam/uav-obstacle-avoidance-optical-flow) — 2D/3D optical flow & time-to-collision reactive avoidance (`MATLAB`)
+- [**uav-swarm-formation**](https://github.com/sailajasyam/uav-swarm-formation) — Consensus V-formation, APF avoidance & leader-loss recovery (`MATLAB`)
+- [**uav-geo-fence-safety-filter**](https://github.com/sailajasyam/uav-geo-fence-safety-filter) — Control Barrier Function (CBF) 3D geofence & altitude filter (`MATLAB`)
+- [**uav-gimbal-target-tracking**](https://github.com/sailajasyam/uav-gimbal-target-tracking) — 2-axis camera gimbal stabilization & moving target LOS tracking (`MATLAB`)
 
----
+</details>
 
-### 9. Singularity-Free Geometric Tracking Control on SE(3)
-> `Python` `NumPy` `SE(3)` `SO(3)` `Geometric Control` `SVD Orthonormalization`
+<details open>
+<summary><strong>Python Simulation, RL &amp; Autonomy Stack (4 Repos)</strong></summary>
 
-Matrix $SO(3)$ attitude and $\mathbb{R}^3$ position tracking controller avoiding Euler-angle gimbal lock during aggressive 3D maneuvers.
+- [**uav-python-sim**](https://github.com/sailajasyam/uav-python-sim) — 6-DOF RK4 quadrotor simulator with PD, SMC, FTCSMC & Tanh-NLESO (`Python`)
+- [**uav-rl-hover-control**](https://github.com/sailajasyam/uav-rl-hover-control) — REINFORCE Policy Gradient UAV hover & altitude control (`Python`)
+- [**uav-px4-mavlink-bridge**](https://github.com/sailajasyam/uav-px4-mavlink-bridge) — PX4/MAVLink offboard flight state machine & SITL mission runner (`Python`)
+- [**uav-battery-endurance-planner**](https://github.com/sailajasyam/uav-battery-endurance-planner) — Aerodynamic power model, battery SoC & automatic RTL planner (`Python`)
 
-- **Lie Algebra Attitude Error** — Uses $e_R = \frac{1}{2}(R_d^T R - R^T R_d)^\vee$ directly on $SO(3)$
-- **Verified** — `unittest` suite validating recovery from $45^\circ$ initial tilt
-
-[![Repo](https://img.shields.io/badge/GitHub-uav--geometric--se3--control-181717?style=flat-square&logo=github)](https://github.com/sailajasyam/uav-geometric-se3-control)
-
----
-
-### 10. Fault-Tolerant Control & Rotor Allocation (FDIR)
-> `MATLAB` `FDIR` `Control Allocation` `Weighted Pseudo-Inverse` `Hexarotor`
-
-Actuator fault detection and reconfigurable control allocation maintaining virtual thrust/moment tracking under partial rotor loss.
-
-- **Health-Weighted Mixer** — Computes $f = W B_w^+ u_{\text{virt}}$ with online adaptive rotor efficiency estimation $\hat{\eta}_i$
-- **Rotor Fault Demo** — Compensates $60\%$ thrust loss on Rotor 3 at $t = 4\text{s}$
-
-[![Repo](https://img.shields.io/badge/GitHub-uav--fault--tolerant--control-181717?style=flat-square&logo=github)](https://github.com/sailajasyam/uav-fault-tolerant-control)
-
----
-
-### 11. Energy-Optimal Precision Landing & Ground Effect
-> `MATLAB` `Optimal Trajectory` `Cheeseman-Bennett` `Ground Effect` `Precision Landing`
-
-Minimum-energy descent trajectory generation paired with aerodynamic in-ground-effect (IGE) thrust compensation near touchdown.
-
-- **Optimal Descent Profile** — Solves 3rd-order boundary-value trajectory for smooth zero-velocity touchdown
-- **Ground-Effect Compensation** — Models $T_{\text{IGE}}/T_{\text{OGE}} = [1 - (R/4z)^2]^{-1}$ to prevent bounce near ground
-
-[![Repo](https://img.shields.io/badge/GitHub-uav--energy--optimal--landing-181717?style=flat-square&logo=github)](https://github.com/sailajasyam/uav-energy-optimal-landing)
-
----
-
-### 12. PX4 / MAVLink Offboard Mission Bridge
-> `Python` `PX4` `MAVLink` `Offboard Control` `State Machine` `SITL`
-
-PX4-style arming, offboard setpoint streaming, and multi-waypoint mission state machine with a deterministic mock SITL runner.
-
-- **Mission State Machine** — Enforces `DISARMED -> ARMED -> OFFBOARD -> LANDED` transitions with waypoint radius switching
-- **Verified** — Automated `unittest` suite validating full multi-waypoint mission completion
-
-[![Repo](https://img.shields.io/badge/GitHub-uav--px4--mavlink--bridge-181717?style=flat-square&logo=github)](https://github.com/sailajasyam/uav-px4-mavlink-bridge)
-
----
-
-### 13. Unified UAV Disturbance & State Observers Suite (80 Observers)
-> `MATLAB` `Python` `Luenberger` `Kalman` `EKF` `UKF` `CKF` `EnKF` `PF` `SMO` `HOSMO` `LESO` `NLESO` `FTESO` `PTESO` `GPIO` `UDE` `H-inf` `RBF-NN` `Wavelet-NN` `ELM`
-
-Unified benchmark suite implementing **80 state and disturbance observers** across linear, stochastic, Kalman/Bayesian, sliding-mode, ESO/FTESO/PTESO, neural/orthogonal-basis, frequency-domain, passivity, and contraction-theory architectures.
-
-- **80 Observer Architectures** — 40 core (`uav_observers/observers.py`) + 40 extended (`uav_observers/advanced_observers.py`) + MATLAB equivalents
-- **Verified** — `unittest` suite confirming state and disturbance convergence across all 80 observers (`2/2` passing)
-
-[![Repo](https://img.shields.io/badge/GitHub-uav--disturbance--observers-181717?style=flat-square&logo=github)](https://github.com/sailajasyam/uav-disturbance-observers)
-
----
-
-### 14. UAV Spatial Wind Field Estimation & Mapping
-> `Python` `NumPy` `Wind Triangle` `RBF Kernel` `Gust Mapping`
-
-Online 3D wind vector estimation from the airspeed/ground-speed wind triangle paired with Gaussian-kernel spatial wind field interpolation.
-
-- **Wind Triangle & RBF Map** — Estimates $w = v_g - v_a$ online and predicts spatial wind shear at arbitrary query coordinates
-- **Verified** — `unittest` suite validating wind estimation and spatial interpolation accuracy (`1/1` passing)
-
-[![Repo](https://img.shields.io/badge/GitHub-uav--wind--field--estimation-181717?style=flat-square&logo=github)](https://github.com/sailajasyam/uav-wind-field-estimation)
-
----
-
-### 15. UAV Battery SoC & Energy-Aware Mission Planner
-> `Python` `NumPy` `Battery SoC` `Power Model` `RTL Safety`
-
-Aerodynamic hover/cruise power model, Coulomb-counting State-of-Charge (SoC) estimator, and automatic Return-to-Launch (RTL) feasibility planner.
-
-- **Energy-Aware RTL** — Computes remaining energy-to-home plus reserve threshold to trigger safe RTL automatically
-- **Verified** — `unittest` suite confirming SoC depletion and RTL safety trigger (`1/1` passing)
-
-[![Repo](https://img.shields.io/badge/GitHub-uav--battery--endurance--planner-181717?style=flat-square&logo=github)](https://github.com/sailajasyam/uav-battery-endurance-planner)
-
----
-
-### 16. 2-Axis Camera Gimbal Stabilization & Target Tracking
-> `MATLAB` `Gimbal Control` `LOS Tracking` `Disturbance Rejection`
-
-2-axis (pitch/yaw) UAV camera gimbal stabilization and moving ground-target Line-of-Sight (LOS) tracking under airframe attitude oscillations.
-
-- **Airframe Rate Cancellation** — Combines proportional LOS tracking with feedforward airframe angular rate rejection
-
-[![Repo](https://img.shields.io/badge/GitHub-uav--gimbal--target--tracking-181717?style=flat-square&logo=github)](https://github.com/sailajasyam/uav-gimbal-target-tracking)
-
----
-
-### 17. Quadrotor Cable-Suspended Slung Load Control
-> `MATLAB` `Slung Load` `Anti-Swing` `Coupled Dynamics`
-
-Coupled quadrotor-plus-pendulum modeling with active payload swing-angle damping during horizontal maneuvers.
-
-[![Repo](https://img.shields.io/badge/GitHub-uav--slung--load--control-181717?style=flat-square&logo=github)](https://github.com/sailajasyam/uav-slung-load-control)
-
----
-
-### 18. Tilt-Rotor VTOL Transition Control
-> `MATLAB` `VTOL` `Tilt-Rotor` `Transition Corridor` `Aerodynamics`
-
-Smooth cosine tilt-angle scheduler ($\alpha \in [0, \pi/2]$) and altitude-hold control across the hover-to-cruise transition corridor.
-
-[![Repo](https://img.shields.io/badge/GitHub-uav--vtol--transition--control-181717?style=flat-square&logo=github)](https://github.com/sailajasyam/uav-vtol-transition-control)
-
----
-
-### 19. PSO Auto-Tuner for UAV PID Gains
-> `MATLAB` `PSO` `ITAE` `Auto-Tuning` `Optimization`
-
-25-particle Particle Swarm Optimization (PSO) automatically tuning quadrotor $(K_p, K_i, K_d)$ gains to minimize ITAE.
-
-[![Repo](https://img.shields.io/badge/GitHub-uav--pid--pso--autotuner-181717?style=flat-square&logo=github)](https://github.com/sailajasyam/uav-pid-pso-autotuner)
-
----
-
-### 20. UAV Sensor Bias Fault Detection & Isolation (FDI)
-> `MATLAB` `Sensor FDI` `EWMA Residual` `Barometer` `IMU`
-
-Observer-based analytical redundancy residual detector isolating barometer and IMU bias faults in real time.
-
-[![Repo](https://img.shields.io/badge/GitHub-uav--sensor--fault--diagnosis-181717?style=flat-square&logo=github)](https://github.com/sailajasyam/uav-sensor-fault-diagnosis)
-
----
-
-### 21. Control Barrier Function (CBF) Geofence Safety Filter
-> `MATLAB` `CBF` `Safety Filter` `Geofence` `Forward Invariance`
-
-Closed-form Control Barrier Function (CBF) projection keeping UAV trajectories strictly inside a 3D geofence and above minimum altitude.
-
-[![Repo](https://img.shields.io/badge/GitHub-uav--geo--fence--safety--filter-181717?style=flat-square&logo=github)](https://github.com/sailajasyam/uav-geo-fence-safety-filter)
+</details>
 
 ---
 
 ## Technical Skills
 
 **Flight Control & Estimation**
-`PID / PD` `Sliding Mode Control (SMC)` `FTCSMC` `ADRC` `LQR` `MPC` `LESO` `Tanh-NLESO` `FTESO` `LMI Stability`
+`PID / PD` `SMC` `FTCSMC` `ADRC` `SE(3) Geometric` `LQR` `MPC` `CBF` `LESO / NLESO / FTESO` `EKF / UKF / CKF` `FDIR` `PSO`
 
 **Planning, Vision & Swarms**
-`3D RRT*` `Minimum-Snap Trajectories` `Dynamic Replanning` `Optical Flow` `Time-to-Collision (TTC)` `Consensus Formation` `APF Avoidance`
+`3D RRT*` `Minimum-Snap` `Optical Flow` `TTC` `Consensus Formation` `APF` `PX4 / MAVLink` `Reinforcement Learning`
 
-**Languages & Simulation**
-`MATLAB` `Simulink` `Python` `NumPy` `Matplotlib` `LaTeX`
-
-**Dev Tools**
-`Git` `GitHub` `GitHub CLI` `GitHub Projects` `VS Code`
+**Languages & Tools**
+`MATLAB` `Simulink` `Python` `NumPy` `Matplotlib` `LaTeX` `Git` `GitHub` `VS Code`
 
 ---
 
 ## Currently
 
-- Building modular, reproducible **UAV flight control & autonomy** benchmarks in MATLAB and Python
-- Exploring **fixed-time disturbance rejection**, **model predictive control**, and **reinforcement learning** for aerial robotics
+- Expanding reproducible **UAV flight control, observer, and autonomy** benchmarks in MATLAB and Python
+- Exploring **fixed-time disturbance rejection**, **safe CBF control**, and **reinforcement learning** for aerial robotics
 - Maintaining the [**UAV Research Roadmap**](https://github.com/users/sailajasyam/projects/1)
 
 ---
