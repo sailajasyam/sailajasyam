@@ -5,7 +5,7 @@
 **UAV Control Researcher · Nonlinear & Optimal Flight Systems · MATLAB, Simulink & Python**
 
 [![GitHub](https://img.shields.io/badge/GitHub-@sailajasyam-181717?style=flat-square&logo=github)](https://github.com/sailajasyam)
-[![Repositories](https://img.shields.io/badge/UAV%20Repositories-26-0969da?style=flat-square&logo=github)](https://github.com/sailajasyam?tab=repositories)
+[![Repositories](https://img.shields.io/badge/Repositories-29-0969da?style=flat-square&logo=github)](https://github.com/sailajasyam?tab=repositories)
 [![Roadmap](https://img.shields.io/badge/Project-UAV%20Research%20Roadmap-2ea44f?style=flat-square&logo=github)](https://github.com/users/sailajasyam/projects/1)
 [![Email](https://img.shields.io/badge/Email-Contact-EA4335?style=flat-square&logo=gmail&logoColor=white)](mailto:sailajakolluru@gmail.com)
 
@@ -91,7 +91,16 @@ Pure-Python 6-DOF quadrotor dynamics, nonlinear controllers, and extended state 
 
 ---
 
-## All 26 UAV Repositories by Domain
+## All 29 Repositories by Domain
+
+<details open>
+<summary><strong>Control Systems Engineering Benchmarks (3 Repos)</strong></summary>
+
+- [**control-inverted-pendulum-lqr-mpc**](https://github.com/sailajasyam/control-inverted-pendulum-lqr-mpc) — Cart-pole energy swing-up & LQR upright stabilization (`Python`)
+- [**control-kalman-state-space-lab**](https://github.com/sailajasyam/control-kalman-state-space-lab) — State-space controllability, LQR & Kalman LQG separation principle lab (`MATLAB`)
+- [**control-robust-hinf-mu-synthesis**](https://github.com/sailajasyam/control-robust-hinf-mu-synthesis) — Robust loop-shaping control across $\pm 40\%$ parametric uncertainty (`Python`)
+
+</details>
 
 <details open>
 <summary><strong>Control, Optimization &amp; Airframe Dynamics (7 Repos)</strong></summary>
