@@ -158,6 +158,21 @@ Pure-Python 6-DOF quadrotor dynamics, nonlinear controllers, and extended state 
 
 ---
 
+## Freelance Services & Consulting
+
+Available for **freelance R&D, simulation, and technical consulting** in UAV flight control and aerial autonomy:
+
+| Service Area | Deliverables | Stack |
+| :--- | :--- | :--- |
+| **6-DOF UAV Modeling & Control** | Nonlinear dynamics, PID/LQR/MPC/SMC/FTCSMC tuning & Simulink models | `MATLAB` / `Simulink` |
+| **Disturbance & State Estimation** | ESO, NLESO, FTESO, Super-Twisting, EKF/UKF sensor fusion | `MATLAB` / `Python` |
+| **Path Planning & Autonomy** | 3D RRT\*, minimum-snap trajectories, CBF safety & swarm coordination | `MATLAB` / `Python` |
+| **PX4 / Python SITL & RL** | Digital twins, PINN aerodynamics, RL controllers & benchmark datasets | `Python` / `NumPy` |
+
+📩 **For freelance projects or consulting:** [sailajakolluru@gmail.com](mailto:sailajakolluru@gmail.com)
+
+---
+
 ## Currently
 
 - Expanding reproducible **UAV flight control, observer, and autonomy** benchmarks in MATLAB and Python
