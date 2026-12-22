@@ -5,7 +5,7 @@
 **UAV Control Researcher · Nonlinear & Optimal Flight Systems · MATLAB, Simulink & Python**
 
 [![GitHub](https://img.shields.io/badge/GitHub-@sailajasyam-181717?style=flat-square&logo=github)](https://github.com/sailajasyam)
-[![Repositories](https://img.shields.io/badge/UAV%20Repositories-24-0969da?style=flat-square&logo=github)](https://github.com/sailajasyam?tab=repositories)
+[![Repositories](https://img.shields.io/badge/UAV%20Repositories-26-0969da?style=flat-square&logo=github)](https://github.com/sailajasyam?tab=repositories)
 [![Roadmap](https://img.shields.io/badge/Project-UAV%20Research%20Roadmap-2ea44f?style=flat-square&logo=github)](https://github.com/users/sailajasyam/projects/1)
 [![Email](https://img.shields.io/badge/Email-Contact-EA4335?style=flat-square&logo=gmail&logoColor=white)](mailto:sailajakolluru@gmail.com)
 
@@ -17,7 +17,7 @@
 
 I design, simulate, and benchmark **robust nonlinear flight control, disturbance rejection, optimal control, state estimation, and autonomous navigation systems** for Unmanned Aerial Vehicles (UAVs) in **MATLAB, Simulink, and Python**.
 
-My open-source portfolio spans **24 modular UAV repositories** covering **6-DOF quadrotor & VTOL dynamics**, **80 state/disturbance observers**, **Physics-Informed Neural Networks (PINNs)**, **Agentic AI mission compilation**, **MPC/LQR & PSO auto-tuning**, **3D RRT\* & minimum-snap planning**, **fault-tolerant swarms**, **CBF geofencing**, and **flight benchmark datasets**.
+My open-source portfolio spans **26 modular UAV repositories** covering **6-DOF quadrotor & VTOL dynamics**, **80 state/disturbance observers**, **Physics-Informed Neural Networks (PINNs)**, **Agentic AI mission compilation**, **Digital Twins**, **Terrain-Following LiDAR**, **MPC/LQR & PSO auto-tuning**, **3D RRT\* & minimum-snap planning**, **fault-tolerant swarms**, and **CBF geofencing**.
 
 ---
 
@@ -91,7 +91,7 @@ Pure-Python 6-DOF quadrotor dynamics, nonlinear controllers, and extended state 
 
 ---
 
-## All 24 UAV Repositories by Domain
+## All 26 UAV Repositories by Domain
 
 <details open>
 <summary><strong>Control, Optimization &amp; Airframe Dynamics (7 Repos)</strong></summary>
@@ -118,8 +118,9 @@ Pure-Python 6-DOF quadrotor dynamics, nonlinear controllers, and extended state 
 </details>
 
 <details open>
-<summary><strong>Planning, Avoidance, Swarms &amp; Safety (5 Repos)</strong></summary>
+<summary><strong>Planning, Avoidance, Swarms &amp; Safety (6 Repos)</strong></summary>
 
+- [**uav-terrain-following-radar**](https://github.com/sailajasyam/uav-terrain-following-radar) — Forward-looking LiDAR/radar terrain-following & AGL altitude control (`MATLAB`)
 - [**uav-trajectory-planner**](https://github.com/sailajasyam/uav-trajectory-planner) — 3D RRT\*, 7th-order minimum-snap & dynamic obstacle replanning (`MATLAB`)
 - [**uav-obstacle-avoidance-optical-flow**](https://github.com/sailajasyam/uav-obstacle-avoidance-optical-flow) — 2D/3D optical flow & time-to-collision reactive avoidance (`MATLAB`)
 - [**uav-swarm-formation**](https://github.com/sailajasyam/uav-swarm-formation) — Consensus V-formation, APF avoidance & leader-loss recovery (`MATLAB`)
@@ -129,8 +130,9 @@ Pure-Python 6-DOF quadrotor dynamics, nonlinear controllers, and extended state 
 </details>
 
 <details open>
-<summary><strong>Python Simulation, PINNs, Agentic AI &amp; Datasets (7 Repos)</strong></summary>
+<summary><strong>Python Simulation, PINNs, Agentic AI &amp; Datasets (8 Repos)</strong></summary>
 
+- [**uav-digital-twin-sim**](https://github.com/sailajasyam/uav-digital-twin-sim) — Real-time UAV Digital Twin & predictive propulsion anomaly monitor (`Python`)
 - [**uav-flight-benchmark-dataset**](https://github.com/sailajasyam/uav-flight-benchmark-dataset) — Synthetic 100 Hz 6-DOF UAV hover, wind-gust & rotor-fault CSV datasets (`CSV` / `Python`)
 - [**uav-pinn-aerodynamics-control**](https://github.com/sailajasyam/uav-pinn-aerodynamics-control) — Physics-Informed Neural Network (PINN) residual aerodynamics learning & control (`Python`)
 - [**uav-llm-mission-copilot**](https://github.com/sailajasyam/uav-llm-mission-copilot) — Agentic AI natural-language-to-UAV mission compiler with NFZ/geofence safety verifier (`Python`)
